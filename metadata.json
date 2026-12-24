@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance Portal",
+  "description": "Production-ready Java 21 & Maven Level 22 Collections Framework API for 50,000-record student attendance indexing, querying, validation, and benchmarking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,30 @@
+name: Java 21 CI
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run JUnit 5 test suite and verify package
+        run: mvn -B verify
+
+      - name: Smoke-run packaged Student Attendance Portal
+        run: java -jar target/student-attendance-portal-1.0.0.jar
